@@ -30,6 +30,9 @@ export default {
         "gold-dim": "rgb(var(--gold-dim) / <alpha-value>)",
         "surface-elevated": "hsl(var(--surface-elevated))",
         "surface-highlight": "hsl(var(--surface-highlight))",
+        "card-fill": "var(--card-fill)",
+        control: "var(--control-fill)",
+        hairline: "var(--hairline)",
         primary: {
           DEFAULT: "rgb(var(--primary) / <alpha-value>)",
           foreground: "hsl(var(--primary-foreground))",
@@ -69,6 +72,13 @@ export default {
           ring: "rgb(var(--sidebar-ring) / <alpha-value>)",
         },
       },
+      // Yellow text and focus rings darken in light; yellow fills (bg-primary) do not.
+      textColor: {
+        primary: { DEFAULT: "rgb(var(--primary-text) / <alpha-value>)" },
+      },
+      ringColor: {
+        primary: { DEFAULT: "rgb(var(--primary-text) / <alpha-value>)" },
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -78,10 +88,10 @@ export default {
         "3xl": "2rem",
       },
       boxShadow: {
-        card: "0 8px 12px 0 rgb(0 0 0 / 0.25)",
-        glow: "0 6px 20px -4px rgb(var(--primary) / 0.45), 0 0 42px -10px rgb(var(--primary) / 0.30)",
+        card: "0 8px 12px 0 var(--shadow-card-color)",
+        glow: "0 6px 20px -4px rgb(var(--primary) / var(--glow-near-alpha)), 0 0 42px -10px rgb(var(--primary) / var(--glow-far-alpha))",
         "glow-strong":
-          "0 8px 26px -4px rgb(var(--primary) / 0.60), 0 0 52px -10px rgb(var(--primary) / 0.40)",
+          "0 8px 26px -4px rgb(var(--primary) / var(--glow-strong-near-alpha)), 0 0 52px -10px rgb(var(--primary) / var(--glow-strong-far-alpha))",
       },
       keyframes: {
         "accordion-down": {

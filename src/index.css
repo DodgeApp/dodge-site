@@ -20,6 +20,9 @@
 
 @layer base {
   :root {
+    /* The page follows the device. Dark is the default; light overrides are below. */
+    color-scheme: light dark;
+
     --background: 0 0% 13.3%; /* appBackground #222222 */
     --surface: 0 0% 17.3%; /* appSurface #2C2C2C */
     --foreground: 0 0% 100%; /* appText */
@@ -33,6 +36,21 @@
     /* appYellow — Theme.swift rgb(255, 190, 0) / #FFBE00 */
     --primary: 255 190 0;
     --primary-foreground: 0 0% 0%;
+    /* Yellow as text, thin icons, links and focus rings on a neutral background */
+    --primary-text: 255 190 0;
+
+    /* Translucent fills and lines. Hex alpha is what the minifier produced for the
+       former white/10 utilities (1a) and footer border (1f). */
+    --card-fill: #ffffff1a; /* settings cards */
+    --control-fill: #ffffff1a; /* inputs, back button */
+    --hairline: #ffffff1a; /* dividers inside cards */
+    --app-line: #ffffff1f; /* footer border */
+
+    --shadow-card-color: #00000040;
+    --glow-near-alpha: 0.45;
+    --glow-far-alpha: 0.3;
+    --glow-strong-near-alpha: 0.6;
+    --glow-strong-far-alpha: 0.4;
 
     --secondary: 0 0% 26.7%; /* appSurfaceRaised #444444 */
     --secondary-foreground: 0 0% 100%;
@@ -65,6 +83,54 @@
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 0 0% 100%;
     --sidebar-ring: 255 190 0;
+  }
+
+  /* iOS app light tokens. Yellow and red fills do not change. */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --background: 0 0% 94.9%; /* #F2F2F2 */
+      --surface: 0 0% 94.9%;
+      --foreground: 0 0% 11%; /* #1C1C1C */
+
+      --card: 0 0% 100%;
+      --card-foreground: 0 0% 11%;
+
+      --popover: 0 0% 100%;
+      --popover-foreground: 0 0% 11%;
+
+      --primary-text: 143 100 0; /* #8F6400, yellow is unreadable on white */
+
+      --secondary: 0 0% 90.2%; /* #E6E6E6 */
+      --secondary-foreground: 0 0% 11%;
+
+      --muted: 0 0% 90.2%;
+      --muted-foreground: 0 0% 0% / 0.62;
+
+      --border: 0 0% 0%; /* used at 12% */
+      --input: 0 0% 90.2%;
+      --ring: 143 100 0;
+
+      --surface-elevated: 0 0% 100%;
+      --surface-highlight: 0 0% 90.2%;
+
+      --card-fill: #ffffff;
+      --control-fill: #00000012; /* black 7% */
+      --hairline: #00000014; /* black 8% */
+      --app-line: #0000001f; /* black 12% */
+
+      --shadow-card-color: #0000001f;
+      --glow-near-alpha: 0.4;
+      --glow-far-alpha: 0.18;
+      --glow-strong-near-alpha: 0.55;
+      --glow-strong-far-alpha: 0.28;
+
+      --sidebar-background: 0 0% 94.9%;
+      --sidebar-foreground: 0 0% 11%;
+      --sidebar-accent: 0 0% 100%;
+      --sidebar-accent-foreground: 0 0% 11%;
+      --sidebar-border: 0 0% 0%;
+      --sidebar-ring: 143 100 0;
+    }
   }
 }
 
@@ -114,9 +180,9 @@
     /* ProfilePageView SettingsSection headers */
   }
 
-  /* Settings-style card — matches ProfilePageView SettingsSection: white 10% fill */
+  /* Settings-style card — matches ProfilePageView SettingsSection: white 10% fill, solid white in light */
   .settings-card {
-    @apply rounded-3xl bg-white/10;
+    @apply rounded-3xl bg-card-fill;
   }
 
   .settings-row {
@@ -138,6 +204,6 @@
 
 @layer utilities {
   .border-app {
-    border-color: rgb(255 255 255 / 0.12);
+    border-color: var(--app-line);
   }
 }
