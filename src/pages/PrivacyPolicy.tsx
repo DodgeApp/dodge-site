@@ -41,14 +41,14 @@ export default function PrivacyPolicy() {
             "Personal Information: Full Name, email address, phone number, profile details, including a profile photo.",
             "Usage Data: App activity, device type, operating system, IP Address.",
             "Communications: Messages shared within trusted groups.",
-            "Authentication data: one-time verification codes, the delivery status of the WhatsApp or SMS messages that carry them, and related logs used to sign in, verify your email, reset your password, or change your contact details.",
+            "Authentication data: one-time verification codes, the delivery status of the WhatsApp or SMS messages that carry them, and related logs used to sign in, verify your email, reset your password, or change your contact details. When your account is used on a new phone, we email you the phone's model and the approximate place of the sign-in.",
             "Location data: precise GPS coordinates, including in the background when you grant permission, used for live map features, safety alerts, and, if enabled, trip history.",
-            "Movement and presence data: inferred activity (for example walking, running, driving, or stationary) and online/presence status shared with your circles.",
+            "Movement and presence data: inferred activity (for example walking, running, cycling, driving, or stationary), approximate speed while running, cycling or driving, online/presence status, and whether your phone is charging or in Low Power Mode or Battery Saver, shared with your circles.",
             "Trip history data: if enabled, completed journey summaries including start and end times, start and end coordinates, a simplified route, distance, inferred transport mode, and short place labels (for example a street name). High-frequency GPS samples used to detect trips remain on your device and are not uploaded.",
             "Circle and social safety data: circle memberships, shared live locations, invite codes, saved places, presence pings, and unsafe status alerts you send or receive.",
             "Community safety reports: locations and optional descriptions you submit when reporting that you feel unsafe, plus aggregated unsafe-report pins shown on the map.",
             "Community Forums content: posts, comments and reactions (“Thanks” and “Seen too”) you make, with your username and profile photo, the forum and category, any safety reasons you choose, and, if you attach one to a safety warning, a location rounded to about 170 metres.",
-            "Community Forums location records: when you open Community Forums, the suburb and city you are in, the cities you were found in over the last 30 days, the suburbs you visited most over the last 60 days, and, for 24 hours, the approximate area (about 0.74 km²) of your last check. Your exact coordinates are not stored.",
+            "Community Forums location records: when you use Dodge and, if you allow background location, while it is closed, the suburb and city you are in, the cities you were found in over the last 30 days, the suburbs you visited most over the last 60 days, and, for 24 hours, the approximate area (about 0.74 km²) of your last check. Your exact coordinates are not stored.",
             "Community Forums safety and moderation records: your acceptance of the Community Guidelines, reports you make or that are made about you or your content, users you block, automated moderation results, moderation decisions, strikes and restrictions, and a coded (HMAC) strike record linked to your phone number and email address.",
             "Safety zone / pass-through contribution data: if enabled, the date and the keys of the small map cells (or areas) you pass through, recorded at most once per account per cell per day, together with approximate coordinates and, where available, a street name. One day's contribution can include several cell keys, and observations may be held briefly on your device before they are uploaded. This is not a continuous, ordered record of your trip.",
             "Aggregated community risk zone data: risk scores, tiers, summary measures, and map geometry computed by our servers by pooling unsafe reports and pass-through activity from many users. Contributor identities are not shown on the map.",
@@ -79,7 +79,7 @@ export default function PrivacyPolicy() {
             "Authenticate you/your details via phone or email verification.",
             "Provide circle-based live location sharing and presence features.",
             "Detect completed journeys and show trip history to you, and, if you enable sharing, to circle members who can see your location.",
-            "Show your movement status and online status to circle members when enabled.",
+            "Show your movement status, approximate speed while moving, and online status to circle members when enabled.",
             "Send safety-related notifications (for example proximity alerts, place arrivals or departures, circle unsafe alerts, and report reminders).",
             "Display community unsafe-report pins and aggregated risk zones on the map.",
             "Compute and update community risk zones from pooled pass-through and report activity.",
@@ -169,8 +169,9 @@ export default function PrivacyPolicy() {
           location both in the foreground and in the background, including when the Dodge app is not open.
           This enables us to share your location with circles you have joined, detect when you are near
           reported danger areas, determine whether you enter designated community risk zones, provide
-          location-based alerts, update your presence status, and, if trip history is enabled, detect
-          completed journeys.
+          location-based alerts, update your presence status, keep your Community Forums area up to date so you
+          get notifications for the area you are in, and, if trip history is enabled, detect completed
+          journeys.
         </Clause>
         <Clause n="8.1A">
           If pass-through contribution is enabled, location fixes collected in the foreground or background
@@ -193,8 +194,8 @@ export default function PrivacyPolicy() {
       <LegalCard icon="location_on" id="background-location" title="8A. Background location on Android">
         <p className="font-medium text-foreground">
           Dodge collects location data to enable circle location sharing, circle safety alerts, community
-          risk-zone alerts, presence status, and, if enabled, trip history and pass-through contribution,
-          even when the app is closed or not in use.
+          risk-zone alerts, presence status, Community Forums notifications for the area you are in, and, if
+          enabled, trip history and pass-through contribution, even when the app is closed or not in use.
         </p>
         <Clause n="8A.1">
           On Android, background location is only collected if you choose &quot;Allow all the time&quot;
@@ -300,12 +301,17 @@ export default function PrivacyPolicy() {
           strikes.
         </Clause>
         <Clause n="9A.3">
-          <span className="font-semibold">Finding your forums.</span> When you open Community Forums, the app
-          sends your current location to our servers once (at most about every 15 minutes) to work out which
-          suburb and city you are in. Our servers do not store or log the coordinates. They keep your current
+          <span className="font-semibold">Finding your forums.</span> When you open Dodge or
+          Community Forums, the app sends your current location to our servers to work out which suburb and
+          city you are in. If you allow background location, it may also do this while Dodge is closed, when
+          you have moved about 500 metres or more, or from time to time if you have not moved, so that you
+          get forum notifications for the area you are in. While Dodge is closed, it does this at most about
+          every 15 minutes. Suburbs found while Dodge is closed are not added to your visited suburbs or to
+          the list of cities below. Your phone keeps the time and rounded position (to about 110 metres) of
+          its last check until you log out. Our servers do not store or log the coordinates. They keep your current
           suburb and city; a list of cities you were found in, each kept for 30 days and used to decide
           whether you can post safety warnings there; up to 8 suburbs you visited and on how many days, over
-          the last 60 days, used to choose up to 2 home suburbs for safety notifications; and, for 24 hours,
+          the last 60 days, used to choose up to 2 home suburbs for forum notifications; and, for 24 hours,
           the approximate area (about 0.74 km²) of your last check, used only to detect impossible jumps in
           location. If you do not allow location access, you can still find forums by searching, but you
           cannot post safety warnings.
@@ -465,11 +471,13 @@ export default function PrivacyPolicy() {
         </Clause>
         <Clause n="11.1C">
           Community Forums may send you notifications about comments on your posts and replies to your
-          comments, safety warnings in your current or home suburb (at most 3 a day, and none between 22:00
-          and 06:00 local time), and moderation notices such as a removal, a posting pause or a forum ban. To
-          send them only to devices that can show them, we record which of your devices run a version of
-          Dodge that supports forum notifications. You can turn off reply and safety-warning notifications
-          in the app; moderation notices are always sent. No notifications are sent between users who have
+          comments, safety warnings in your current or home suburb (at most 3 a day), new questions and
+          general posts in those suburbs (grouped together, without a sound, and at most 4 a day), and
+          moderation notices such as a removal, a posting pause or a forum ban. Safety warnings,
+          questions and general posts are not sent between 22:00 and 06:00 local time. To send them only to
+          devices that can show them, we record which of your devices run a version of
+          Dodge that supports forum notifications. You can turn off reply,
+          safety-warning, question and general post notifications separately in the app; moderation notices are always sent. No notifications are sent between users who have
           blocked each other.
         </Clause>
         <Clause n="11.2">
