@@ -12,7 +12,7 @@ The site is a responsive website, not a copy of the phone screens. It must still
 - Type: SF Pro Rounded on Apple, self-hosted Nunito everywhere else, Android included (`public/fonts/`, built by `scripts/build-nunito.py` with the Android app's weight mapping). Do not load fonts from a CDN.
 - Icons: Material Symbols Rounded, filled, weight 700 (search 600), the same set and names as the Android app, through `src/components/icons/MaterialSymbol.tsx`. Add a symbol in `scripts/build-material-symbols.mjs` and rerun it. Never use SF Symbols (their licence forbids websites), another icon library, or an icon-font CDN.
 - Reuse `src/components/` and `src/components/ui/` before adding components. The glow utility used by the home logo and download button is `shadow-glow`.
-- Do not introduce a new palette, a light theme, or a different brand. Do not add dependencies for styling that existing Tailwind and components already cover.
+- The site follows the device setting: dark by default, and a light theme under `prefers-color-scheme: light` that mirrors the iOS app's light tokens. No other palette may be added, and do not introduce a different brand. Do not add dependencies for styling that existing Tailwind and components already cover.
 
 ## Scope
 

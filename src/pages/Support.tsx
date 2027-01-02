@@ -131,7 +131,7 @@ export default function Support() {
 
         <LegalCard icon="help" title="Frequently Asked Questions">
           <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="response-time" className="border-white/10">
+            <AccordionItem value="response-time" className="border-hairline">
               <AccordionTrigger className="text-left text-sm text-foreground hover:no-underline">
                 How quickly will I get a response?
               </AccordionTrigger>
@@ -140,7 +140,7 @@ export default function Support() {
               </AccordionContent>
             </AccordionItem>
 
-            <AccordionItem value="help-scope" className="border-white/10">
+            <AccordionItem value="help-scope" className="border-hairline">
               <AccordionTrigger className="text-left text-sm text-foreground hover:no-underline">
                 What can support help with?
               </AccordionTrigger>
