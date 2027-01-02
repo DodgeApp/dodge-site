@@ -98,7 +98,7 @@
       --popover: 0 0% 100%;
       --popover-foreground: 0 0% 11%;
 
-      --primary-text: 143 100 0; /* #8F6400, yellow is unreadable on white */
+      --primary-text: 28 28 28; /* yellow is unreadable on white, so links get a yellow underline instead */
 
       --secondary: 0 0% 90.2%; /* #E6E6E6 */
       --secondary-foreground: 0 0% 11%;
@@ -108,7 +108,7 @@
 
       --border: 0 0% 0%; /* used at 12% */
       --input: 0 0% 90.2%;
-      --ring: 143 100 0;
+      --ring: 28 28 28;
 
       --surface-elevated: 0 0% 100%;
       --surface-highlight: 0 0% 90.2%;
@@ -129,7 +129,7 @@
       --sidebar-accent: 0 0% 100%;
       --sidebar-accent-foreground: 0 0% 11%;
       --sidebar-border: 0 0% 0%;
-      --sidebar-ring: 143 100 0;
+      --sidebar-ring: 28 28 28;
     }
   }
 }
@@ -170,6 +170,13 @@
 }
 
 @layer components {
+  @media (prefers-color-scheme: light) {
+    a.text-primary {
+      text-decoration: underline 2px rgb(var(--primary));
+      text-underline-offset: 3px;
+    }
+  }
+
   .app-page-heading {
     @apply text-[28px] font-extrabold leading-tight tracking-tight text-foreground;
     /* Theme.swift appPageHeading: .heavy + .rounded */

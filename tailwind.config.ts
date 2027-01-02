@@ -72,7 +72,7 @@ export default {
           ring: "rgb(var(--sidebar-ring) / <alpha-value>)",
         },
       },
-      // Yellow text and focus rings darken in light; yellow fills (bg-primary) do not.
+      // Yellow text and focus rings turn dark in light; yellow fills (bg-primary) do not.
       textColor: {
         primary: { DEFAULT: "rgb(var(--primary-text) / <alpha-value>)" },
       },
