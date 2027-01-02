@@ -27,7 +27,7 @@ export default function About() {
       <LegalCard icon="explore" title="What we do">
         <p>
           We design and operate <span className="font-semibold text-foreground">Dodge</span>, a mobile
-          app for iOS that combines private circles, live location sharing, and safety alerts.
+          app for iPhone and Android that combines private circles, live location sharing, and safety alerts.
         </p>
         <p>Our work centres on problems like:</p>
         <ul className="mt-2 space-y-2 text-[15px] leading-relaxed">
